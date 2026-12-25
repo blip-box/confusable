@@ -419,7 +419,7 @@ jobs:
             --charter-url "$CHARTER_URL" \
             --out-comment comment.md \
             --out-labels labels.json
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: app
         with:
           client-id: ${{ vars.GUILD_TRIAGE_CLIENT_ID }}
@@ -889,7 +889,7 @@ jobs:
             --charter-url "$CHARTER_URL" \
             --out-comment comment.md \
             --out-labels labels.json
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: app
         with:
           client-id: ${{ vars.GUILD_TRIAGE_CLIENT_ID }}
@@ -1107,7 +1107,7 @@ jobs:
             --head "$BASE" \
             --message "$RUNNER_TEMP/message.txt" \
             --out "$RUNNER_TEMP/commit.json"
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: builder
         with:
           client-id: ${{ vars.GUILD_BUILDER_CLIENT_ID }}
@@ -1149,7 +1149,7 @@ jobs:
           tier=$(jq -r .tier "$RUNNER_TEMP/check/check.json" | tr '[:upper:]' '[:lower:]')
           gh label create "guild:$tier" --force --color 0e8a16 --description "Guild risk tier"
           gh pr edit "$branch" --add-label "guild:$tier"
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: gate
         with:
           client-id: ${{ vars.GUILD_GATE_CLIENT_ID }}
@@ -1176,7 +1176,7 @@ jobs:
               details_url: $url, output: {title: $title, summary: $title, text: $text}}' \
             > "$RUNNER_TEMP/check-run.json"
           gh api -X POST "repos/$GH_REPO/check-runs" --input "$RUNNER_TEMP/check-run.json" --jq .id
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: triage
         with:
           client-id: ${{ vars.GUILD_TRIAGE_CLIENT_ID }}
@@ -1231,7 +1231,7 @@ jobs:
           pattern: entry-*
           merge-multiple: true
           path: entries
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: app
         with:
           client-id: ${{ vars.GUILD_BUILDER_CLIENT_ID }}
